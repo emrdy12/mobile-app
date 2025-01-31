@@ -60,7 +60,7 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
     public void onBindViewHolder(@NonNull VacationAdapter.VacationViewHolder holder, int position) {
         if(mVacations!=null){
             Vacation current=mVacations.get(position);
-            String name= current.getVacationName();
+            String name= current.getVacationName() + "\n" + current.getStartDate() + " - " + current.getEndDate();
             holder.vacationItemView.setText(name);
         }
         else {

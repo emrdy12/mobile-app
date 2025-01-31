@@ -1,10 +1,12 @@
 package com.example.d308vacations.UI;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -24,6 +26,7 @@ import com.example.d308vacations.entities.Vacation;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 public class VacationDetails extends AppCompatActivity {
@@ -34,6 +37,10 @@ public class VacationDetails extends AppCompatActivity {
     EditText editHotelName;
     Vacation vacation;
     int associatedExcursions;
+    private String startDate;
+    private String endDate;
+    private Button StartDateButton;
+    private Button EndDateButton;
     Repository repository;
 
     @Override
@@ -45,11 +52,18 @@ public class VacationDetails extends AppCompatActivity {
         vacationID = getIntent().getIntExtra("vacationID", -1);
         String vacationName = getIntent().getStringExtra("vacationName");
         String hotelName = getIntent().getStringExtra("hotelName");
+        startDate = getIntent().getStringExtra("startDate");
+        endDate = getIntent().getStringExtra("endDate");
 
         editName = findViewById(R.id.VacationName);
         editHotelName = findViewById(R.id.HotelName);
         editName.setText(vacationName);
         editHotelName.setText(hotelName);
+        StartDateButton = findViewById(R.id.StartDateButton);
+        EndDateButton = findViewById(R.id.EndDateButton);
+
+        StartDateButton.setOnClickListener(v -> showDatePicker(StartDateButton, true));
+        EndDateButton.setOnClickListener(v -> showDatePicker(EndDateButton, false));
 
         FloatingActionButton fab = findViewById(R.id.floatingActionButton3);
 
@@ -84,11 +98,32 @@ public class VacationDetails extends AppCompatActivity {
         }
         excursionAdapter.setExcursions(filteredExcursions);
     }
+
+    public void showDatePicker(Button button, boolean isStartDate) {
+        Calendar calendar = Calendar.getInstance();
+        int year = calendar.get(Calendar.YEAR);
+        int month = calendar.get(Calendar.MONTH);
+        int day = calendar.get(Calendar.DAY_OF_MONTH);
+
+        DatePickerDialog datePickerDialog = new DatePickerDialog(this,
+                (view, selectedYear, selectedMonth, selectedDay) -> {
+                    String selectedDate = (selectedMonth + 1) + "/" + selectedDay + "/" + selectedYear;
+                    button.setText(isStartDate ? "Start Date:" + selectedDate : "End Date: " + selectedDate);
+                    if (isStartDate) {
+                        startDate = selectedDate;
+                    } else {
+                        endDate = selectedDate;
+                    }
+                }, year, month, day
+        );
+        datePickerDialog.show();
+    }
+    @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.menu_vacation_details, menu);
         return true;
     }
-
+    @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == android.R.id.home) {
             onBackPressed();
@@ -100,11 +135,11 @@ public class VacationDetails extends AppCompatActivity {
                 if (repository.getmAllVacations().size() == 0) vacationID = 1;
                 else
                     vacationID = repository.getmAllVacations().get(repository.getmAllVacations().size() - 1).getVacationID() + 1;
-                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString());
+                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString(), startDate, endDate);
                 repository.insert(vacation);
                 this.finish();
             } else {
-                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString());
+                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString(), startDate, endDate);
                 repository.update(vacation);
                 this.finish();
             }
