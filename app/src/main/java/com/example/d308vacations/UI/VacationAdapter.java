@@ -43,6 +43,8 @@ public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.Vacati
                     intent.putExtra("vacationID",current.getVacationID());
                     intent.putExtra("vacationName",current.getVacationName());
                     intent.putExtra("hotelName", current.getHotelName());
+                    intent.putExtra("startDate", current.getStartDate());
+                    intent.putExtra("endDate", current.getEndDate());
                     context.startActivity(intent);
 
                 }

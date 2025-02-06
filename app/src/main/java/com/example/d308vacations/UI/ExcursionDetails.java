@@ -23,8 +23,11 @@ import org.w3c.dom.Text;
 public class ExcursionDetails extends AppCompatActivity {
     EditText ExcursionName;
     EditText ExcursionDate;
+    String excursionName;
+    String excursionDate;
     int excursionID;
     int vacationID;
+    Excursion thisExcursion;
     Repository repository;
 
     @Override
@@ -33,12 +36,19 @@ public class ExcursionDetails extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_excursion_details);
 
-        ExcursionName = findViewById(R.id.ExcursionName);
-        ExcursionDate = findViewById(R.id.ExcursionDate);
         repository = new Repository(getApplication());
+
+       ExcursionName = findViewById(R.id.ExcursionName);
+       ExcursionDate = findViewById(R.id.ExcursionDate);
 
         vacationID = getIntent().getIntExtra("vacationID", -1);
         excursionID = getIntent().getIntExtra("excursionID", -1);
+        excursionName = getIntent().getStringExtra("excursionName");
+        excursionDate = getIntent().getStringExtra("excursionDate");
+
+        ExcursionName.setText(excursionName);
+        ExcursionDate.setText(excursionDate);
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -74,15 +84,13 @@ public class ExcursionDetails extends AppCompatActivity {
             return  true;
         }
          if (item.getItemId() == R.id.deleteExcursion) {
-             if (excursionID != -1) {
-                 Excursion excursion = repository.getExcursionByID(excursionID);
-                 if (excursion != null) {
-                     repository.delete(excursion);
-                     Toast.makeText(this, "Excursion has been deleted", Toast.LENGTH_SHORT).show();
-                     finish();
+             for (Excursion e : repository.getmAllExcursions()) {
+                 if (e.getExcursionID() == excursionID) {
+                     thisExcursion = e;
+                     repository.delete(thisExcursion);
+                     Toast.makeText(ExcursionDetails.this, thisExcursion.getExcursionName() + " has been deleted", Toast.LENGTH_SHORT).show();
                  }
-             }
-             return true;
+             } finish();
          }
          return super.onOptionsItemSelected(item);
     }
