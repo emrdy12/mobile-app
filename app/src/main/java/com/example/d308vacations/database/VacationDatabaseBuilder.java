@@ -11,7 +11,7 @@ import com.example.d308vacations.dao.VacationDAO;
 import com.example.d308vacations.entities.Excursion;
 import com.example.d308vacations.entities.Vacation;
 
-@Database(entities = {Vacation.class, Excursion.class}, version = 6, exportSchema = false)
+@Database(entities = {Vacation.class, Excursion.class}, version = 13, exportSchema = false)
 
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
     public abstract VacationDAO vacationDAO();
@@ -25,7 +25,7 @@ public abstract class VacationDatabaseBuilder extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
                             VacationDatabaseBuilder.class, "MyVacationDatabase.db")
                             .fallbackToDestructiveMigration()
-                            //.allowMainThreadQueries()
+                            .allowMainThreadQueries()
                             .build();
                 }
             }

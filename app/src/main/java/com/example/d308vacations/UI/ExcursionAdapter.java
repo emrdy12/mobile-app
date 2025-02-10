@@ -6,6 +6,7 @@ import android.provider.Telephony;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.d308vacations.R;
 import com.example.d308vacations.entities.Excursion;
+import com.example.d308vacations.entities.Vacation;
 
 import java.util.List;
 
@@ -65,7 +67,6 @@ public class ExcursionAdapter extends RecyclerView.Adapter<ExcursionAdapter.Excu
         }
         else {
             holder.excursionItemView.setText("No excursion name");
-            holder.excursionItemView2.setText("No excursion date");
         }
     }
     public void setExcursions (List<Excursion>excursions) {

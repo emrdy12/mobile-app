@@ -9,6 +9,6 @@
         android:id="@+id/deleteExcursion"/>
     <item
         android:title="Set Alert"
-        android:id="@+id/notify"/>
+        android:id="@+id/setExcursionAlert"/>
 
 </menu>

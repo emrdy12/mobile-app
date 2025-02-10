@@ -37,9 +37,6 @@ import java.util.List;
 import java.util.Locale;
 
 public class VacationDetails extends AppCompatActivity {
-    String name;
-    String vacationName;
-    String hotelName;
     int vacationID;
     EditText editName;
     EditText editHotelName;
@@ -129,7 +126,7 @@ public class VacationDetails extends AppCompatActivity {
         DatePickerDialog datePickerDialog = new DatePickerDialog(this,
                 (view, selectedYear, selectedMonth, selectedDay) -> {
                     String selectedDate = (selectedMonth + 1) + "/" + selectedDay + "/" + selectedYear;
-                    button.setText(isStartDate ? selectedDate : selectedDate);
+                    button.setText(selectedDate);
                     if (isStartDate) {
                         startDate = selectedDate;
                     } else {
@@ -141,7 +138,6 @@ public class VacationDetails extends AppCompatActivity {
     }
     private boolean validDate(String date) {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy", Locale.US);
-        simpleDateFormat.setLenient(false);
         try {
             simpleDateFormat.parse(date);
             return true;
@@ -175,6 +171,8 @@ public class VacationDetails extends AppCompatActivity {
             return true;
         }
         if (item.getItemId() == R.id.vacationsave) {
+            String startDate = StartDateButton.getText().toString();
+            String endDate = EndDateButton.getText().toString();
             if (!validDate(startDate) || !validDate(endDate)) {
                 Toast.makeText(this, "Invalid date format", Toast.LENGTH_SHORT).show();
                 return true;
@@ -193,7 +191,7 @@ public class VacationDetails extends AppCompatActivity {
                 repository.insert(vacation);
                 this.finish();
             } else {
-                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString(), startDate, endDate);
+                vacation = new Vacation(vacationID, editName.getText().toString(), editHotelName.getText().toString(), StartDateButton.getText().toString(), EndDateButton.getText().toString());
                 repository.update(vacation);
                 this.finish();
             }
@@ -229,7 +227,7 @@ public class VacationDetails extends AppCompatActivity {
         if (item.getItemId() == R.id.setVacationAlert) {
             String startDate = StartDateButton.getText().toString();
             String endDate = EndDateButton.getText().toString();
-            String dateFormat = "MM/dd/yyy";
+            String dateFormat = "MM/dd/yyyy";
             SimpleDateFormat simpleDateFormat = new SimpleDateFormat(dateFormat,Locale.US);
             Date startDateAlarm = null;
             Date endDateAlarm = null;
@@ -243,17 +241,19 @@ public class VacationDetails extends AppCompatActivity {
 
                 Intent intent = new Intent(VacationDetails.this, MyReceiver.class);
                 intent.setAction("ACTION_START_VACATION");
-                intent.putExtra("vacationName", editName.getText().toString() + " Vacation starts today!");
+                intent.putExtra("alertMessage", editName.getText().toString() + " Vacation starts today!");
                 PendingIntent pendingIntent = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent, PendingIntent.FLAG_IMMUTABLE);
                 AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
                 alarmManager.set(AlarmManager.RTC_WAKEUP, startTriggerTime, pendingIntent);
 
                 Intent intent1 = new Intent(VacationDetails.this, MyReceiver.class);
                 intent1.setAction("ACTION_END_VACATION");
-                intent1.putExtra("vacationName", editName.getText().toString() + " Vacation ends today.");
+                intent1.putExtra("alertMessage", editName.getText().toString() + " Vacation ends today.");
                 PendingIntent pendingIntent1 = PendingIntent.getBroadcast(VacationDetails.this, ++MainActivity.numAlert, intent1, PendingIntent.FLAG_IMMUTABLE);
                 AlarmManager alarmManager1 = (AlarmManager) getSystemService(ALARM_SERVICE);
                 alarmManager1.set(AlarmManager.RTC_WAKEUP, endTriggerTime, pendingIntent1);
+
+                Toast.makeText(this, "Alerts are set.", Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
                 e.printStackTrace();
             }

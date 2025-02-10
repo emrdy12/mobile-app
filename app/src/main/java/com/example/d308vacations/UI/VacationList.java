@@ -72,14 +72,15 @@ public class VacationList extends AppCompatActivity {
     public boolean onOptionsItemSelected(MenuItem item) {
         if(item.getItemId()== R.id.mysample){
             repository= new Repository(getApplication());
-            Vacation vacation = new Vacation(0, "Hawaii", "Hilton", "5/10/25", "5/31/25");
+            Vacation vacation = new Vacation(0, "Hawaii", "Hilton", "5/10/2025", "5/31/2025");
             repository.insert(vacation);
-            vacation = new Vacation(0,"Barcelona","Hotel Barcelona","6/02/25","6/10/25");
+            vacation = new Vacation(0,"Barcelona","Hotel Barcelona","6/02/2025","6/10/2025");
             repository.insert(vacation);
-            Excursion excursion = new Excursion(0,"Boat Ride", "05/25/25", 1);
+            Excursion excursion = new Excursion(0,"Boat Ride", "05/25/2025", 1);
             repository.insert(excursion);
-            excursion = new Excursion(0, "Fishing", "05/31/25", 1);
+            excursion = new Excursion(0, "Fishing", "05/31/2025", 1);
             repository.insert(excursion);
+            onResume();
         }
         if (item.getItemId() == android.R.id.home) {
             this.finish();
