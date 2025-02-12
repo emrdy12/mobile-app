@@ -8,7 +8,6 @@
     tools:context=".UI.ExcursionDetails">
 
     <ScrollView
-        android:id="@+id/ExcursionScrollView"
         android:layout_width="409dp"
         android:layout_height="240dp"
         app:layout_constraintLeft_toLeftOf="parent"

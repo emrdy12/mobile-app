@@ -1,28 +1,29 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# D308 Vacations
+## Purpose
+---
+D308 Vacations is a mobile application designed to be a vacation scheduler where users can track their vacations and excursions. D308 Vacations allows users to create, update, delete vacations and excursions. Users can also set alerts for vacation start and end dates, excursion dates, and even share vacation details.
 
-# WESTERN GOVERNORS UNIVERSITY 
-## D308 – MOBILE APPLICATION DEVELOPMENT (ANDROID)
-Welcome to Mobile Application Development (Android)! This is an opportunity for students to create page layouts with clean navigation, design mobile application infrastructure and user interfaces, develop secure database-backed mobile applications in an object-oriented language, document solutions for application requirements with storyboards and emulators, articulate challenges in the development process, and describe alternatives methods in overcoming mobile application development problems. 
+## Directions to operate the application
+---
+### 1. Vacations
+Once the application is opened on the main activity/screen, enter the application and you will find yourself on the Vacation List activity/screen.
+**To add or create a new vacation:** Click the + button on the bottom right of the screen to enter the Vacation Details and Excursion List screen. Here you will find a text box for the vacation name, hotel name, and two clickable buttons that represent the start and end dates for the vacation. Once your details have been entered and your dates have been selected through the date pickers, click the overflow menu or the three dots at the top right and select save vacation. (Note: Your vacation end date must be after your start date, otherwise your vacation cannot be saved.)
+You will be taken to the Vacation List activity where you can click/select a vacation to edit/delete/set alerts/share details.
+**To edit a vacation:** Select the vacation you wish to edit from the vacation list. Once you’ve selected your vacation, you will be able to edit any details you wish to change. Once you are finished with your changes, click on the overflow menu and select save vacation.
+To delete a vacation: Select the vacation you wish to delete from the vacation list. Once you are at the Vacation Details and Excursion List activity, click the overflow menu at the top right and select delete vacation.
+**To set vacation alerts:** Select the vacation for which you wish to set alerts. Once you’ve selected your vacation, click on the overflow menu on the top right and select set alerts. You will be notified on the date your vacation begins, and again on the date your vacation ends.
+**To share vacation details:** Select the vacation for which you wish to share details. Once you’ve selected your vacation, click on the overflow menu on the top right and select share details.
+### 2. Excursions
+Excursions can be accessed through the Vacation Details and Excursion List activity/screen.
+**To add or create a new excursion:** Select a vacation you wish to associate an excursion with. From the Vacation Details and Excursion List screen, click the + button at the bottom right of the screen. You will be taken to the Excursion List screen where you can enter the excursion name and select excursion date from the date picker button. Once your details have been entered, click on the overflow menu at the top right. Select save excursion. You will now be able to see your newly created excursion in the vacation detail screen of the vacation with which the excursion is associated.
+**To edit an excursion:** Select the excursion you wish to edit from the excursion list. Once you select your excursion, you will be able to edit any changes you wish to make. Once your changes have been made, click on the overflow menu on the top right and select save excursion.
+**To delete an excursion:** Select the excursion you wish to delete. Click on the overflow menu on the top right and select delete excursion.
+**To set excursion alert:** Select the excursion for which you wish to set an alert. Click on the overflow menu on the top right and select set alert. You will be notified your alert has been set, and again on the date your excursion begins.
 
-FOR SPECIFIC TASK INSTRUCTIONS AND REQUIREMENTS FOR THIS ASSESSMENT, PLEASE REFER TO THE COURSE PAGE.
-## BASIC INSTRUCTIONS
-For this assessment, you have an opportunity to test your competency as a mobile application developer. Your understanding of mobile application structure and design will help you to develop applications to meet customer requirements. This task will allow you to demonstrate your ability to apply the skills learned in the course.
+## APK Version
+---
+**Minimum Supported Android Version:** Android 8.0
 
-## SUPPLEMENTAL RESOURCES 
-1.	How to clone a project to Android Studio using Git?
-
-> Ensure that Android Studio and Git are installed on your system.  New Project, Get from VCS button or the File/New/Project from Version Control. This will open a window  with a prompt to clone the project. Save it in a safe location for the directory and press clone. IntelliJ will prompt you for your credentials. Enter in your WGU Credentials and the project will be cloned onto your local machine.
-
-2. How to create a branch and start Development?
-
-- GitLab method
-> Press the '+' button located near your branch name. In the dropdown list, press the 'New branch' button. This will allow you to create a name for your branch. Once the branch has been named, you can select 'Create Branch' to push the branch to your repository.
-
-- Android Studio method
-> In Android Studio, Go to the 'Git' button on the top toolbar. Select the new branch option and create a name for the branch. Make sure checkout branch is selected and press create. You can now add a commit message and push the new branch to the local repo.
-
-## SUPPORT
-If you need additional support, please navigate to the course page and reach out to your course instructor.
-## FUTURE USE
-Take this opportunity to create or add to a simple resume portfolio to highlight and showcase your work for future use in career search, experience, and education!
-
+## Git repository URL
+---
+[Visit GitLab](https://gitlab.com/wgu-gitlab-environment/student-repos/erod155/d308-mobile-application-development-android/-/tree/working_branch)
